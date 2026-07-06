@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://dyb7oi14ebt0w"]
+
+[ext_resource type="Texture2D" uid="uid://uh182411277" path="res://frame 1.png" id="1_cs5ya"]
+[ext_resource type="Script" uid="uid://waqq73n4dp6n" path="res://scenes/title_screen.gd" id="1_mykxm"]
+[ext_resource type="Texture2D" uid="uid://cxdy2fekw77ew" path="res://frame 2.png" id="2_mykxm"]
+[ext_resource type="Texture2D" uid="uid://dxgy2cciolk55" path="res://frame 4.png" id="3_tklts"]
+[ext_resource type="Texture2D" uid="uid://dcqytse4hyu5f" path="res://frame 3.png" id="4_u26n3"]
+[ext_resource type="Texture2D" uid="uid://c3jb4hhmu1kfd" path="res://frame 5.png" id="5_ib7db"]
+[ext_resource type="Texture2D" uid="uid://cx5uk6rf8dm2c" path="res://frame 6.png" id="6_frs5l"]
+[ext_resource type="Texture2D" uid="uid://bqxqxknf4xvm4" path="res://frame 7.png" id="7_mynnq"]
+[ext_resource type="Texture2D" uid="uid://bmlkwp412lqih" path="res://frame 8.png" id="8_e8tpv"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4qe4i"]
+load_path = "res://.godot/imported/frame 6.png-0e2aed1e9829e085c2727587b13c56e0.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p07av"]
+load_path = "res://.godot/imported/frame 5.png-8cf95041362f27f50ec429bae7b7c95c.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_khjys"]
+load_path = "res://.godot/imported/frame 7.png-84b777eb89c5055c09d96fcc03d6c02a.ctex"
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_eo45e"]
+frames = 16
+frame_0/texture = ExtResource("1_cs5ya")
+frame_0/duration = 0.2
+frame_1/texture = ExtResource("2_mykxm")
+frame_1/duration = 0.2
+frame_2/texture = ExtResource("4_u26n3")
+frame_2/duration = 0.2
+frame_3/texture = ExtResource("3_tklts")
+frame_3/duration = 0.2
+frame_4/texture = ExtResource("5_ib7db")
+frame_4/duration = 0.2
+frame_5/texture = ExtResource("6_frs5l")
+frame_5/duration = 0.2
+frame_6/texture = ExtResource("7_mynnq")
+frame_6/duration = 0.2
+frame_7/texture = ExtResource("8_e8tpv")
+frame_7/duration = 0.2
+frame_8/texture = ExtResource("7_mynnq")
+frame_8/duration = 0.2
+frame_9/texture = SubResource("CompressedTexture2D_khjys")
+frame_9/duration = 0.2
+frame_10/texture = SubResource("CompressedTexture2D_4qe4i")
+frame_10/duration = 0.2
+frame_11/texture = SubResource("CompressedTexture2D_p07av")
+frame_11/duration = 0.2
+frame_12/texture = ExtResource("3_tklts")
+frame_12/duration = 0.2
+frame_13/texture = ExtResource("4_u26n3")
+frame_13/duration = 0.2
+frame_14/texture = ExtResource("2_mykxm")
+frame_14/duration = 0.2
+frame_15/texture = ExtResource("1_cs5ya")
+frame_15/duration = 0.2
+
+[node name="TitleScreen" type="Node2D" unique_id=742118963]
+script = ExtResource("1_mykxm")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1720087480]
+offset_right = 1298.0
+offset_bottom = 649.0
+texture = SubResource("AnimatedTexture_eo45e")
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=842213331]
+clip_contents = false
+offset_left = 177.0
+offset_top = 189.0
+offset_right = 982.0
+offset_bottom = 338.0
+theme_override_colors/default_color = Color(0.8223326, 0.8729356, 0.99768037, 1)
+theme_override_colors/font_outline_color = Color(0, 0.016787596, 0.2205194, 1)
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/normal_font_size = 108
+text = "am i dreaming?"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1022387913]
+offset_left = 403.0
+offset_top = 336.0
+offset_right = 707.0
+offset_bottom = 619.0
+
+[node name="Start" type="Button" parent="VBoxContainer" unique_id=1248689830]
+layout_mode = 2
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 26
+text = "start dreaming"
+
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=731828723]
+layout_mode = 2
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 26
+text = "settings"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1657963414]
+layout_mode = 2
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 26
+text = "quit dream"
+
+[connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
